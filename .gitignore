@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Maven
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
