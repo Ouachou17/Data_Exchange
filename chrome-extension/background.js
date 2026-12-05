@@ -10,6 +10,15 @@ chrome.runtime.onInstalled.addListener(() => {
     });
 });
 
+// Receive automatically selected text.
+chrome.runtime.onMessage.addListener((message) => {
+    if (message.action === "textSelected" && message.text) {
+        chrome.storage.local.set({
+            selectedText: message.text
+        });
+    }
+});
+
 // Handle right-click selection.
 chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId !== MENU_ID || !tab?.windowId) {
@@ -22,11 +31,9 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         return;
     }
 
-    // Open the side panel directly in the click handler.
     chrome.sidePanel.open({
         windowId: tab.windowId
     }).then(() => {
-        // Save the selected text after opening.
         return chrome.storage.local.set({
             selectedText: selectedText
         });

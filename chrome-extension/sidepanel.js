@@ -7,21 +7,26 @@ const copyBtn = document.getElementById("copyBtn");
 const result = document.getElementById("result");
 const status = document.getElementById("status");
 
-// Load selected text when the side panel opens.
-chrome.storage.local.get("selectedText", (data) => {
+// Load the most recently selected text.
+async function loadSelectedText() {
+    const data = await chrome.storage.local.get("selectedText");
+
     if (data.selectedText) {
         sourceText.value = data.selectedText;
+        await chrome.storage.local.remove("selectedText");
+    }
+}
+
+// Receive newly selected text automatically.
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.selectedText?.newValue) {
+        sourceText.value = changes.selectedText.newValue;
+
         chrome.storage.local.remove("selectedText");
     }
 });
 
-// Also receive selected text if it is saved after the panel opens.
-chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && changes.selectedText?.newValue) {
-        sourceText.value = changes.selectedText.newValue;
-        chrome.storage.local.remove("selectedText");
-    }
-});
+loadSelectedText();
 
 // Translate text using the Java REST API.
 translateBtn.addEventListener("click", async () => {
@@ -32,11 +37,12 @@ translateBtn.addEventListener("click", async () => {
         return;
     }
 
-    // Basic Authentication credentials for the demo.
     const username = prompt("Enter your API username:");
+
     if (!username) return;
 
     const password = prompt("Enter your API password:");
+
     if (!password) return;
 
     translateBtn.disabled = true;
@@ -58,7 +64,9 @@ translateBtn.addEventListener("click", async () => {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || `HTTP error: ${response.status}`);
+            throw new Error(
+                data.error || `HTTP error: ${response.status}`
+            );
         }
 
         result.textContent = data.translatedText;
@@ -67,6 +75,7 @@ translateBtn.addEventListener("click", async () => {
     } catch (error) {
         console.error("Translation error:", error);
         status.textContent = `Error: ${error.message}`;
+
     } finally {
         translateBtn.disabled = false;
     }
@@ -84,6 +93,7 @@ copyBtn.addEventListener("click", async () => {
     try {
         await navigator.clipboard.writeText(translatedText);
         status.textContent = "Translation copied!";
+
     } catch (error) {
         status.textContent = "Could not copy the translation.";
     }

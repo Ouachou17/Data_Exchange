@@ -1,30 +1,30 @@
 
 {
-  "manifest_version": 3,
-  "name": "Moroccan Darija Translator",
-  "version": "1.0.0",
-  "description": "Translate selected text into Moroccan Darija.",
-  "minimum_chrome_version": "116",
-
-  "permissions": [
-    "contextMenus",
-    "sidePanel",
-    "storage"
-  ],
-
-  "host_permissions": [
-    "http://localhost:8080/*"
-  ],
-
-  "background": {
-    "service_worker": "background.js"
-  },
-
-  "action": {
-    "default_title": "Open Darija Translator"
-  },
-
-  "side_panel": {
-    "default_path": "sidepanel.html"
-  }
+    "manifest_version": 3,
+    "name": "Moroccan Darija Translator",
+    "version": "1.0",
+    "description": "Translate text into Moroccan Darija.",
+    "permissions": [
+        "contextMenus",
+        "sidePanel",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:8080/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "side_panel": {
+        "default_path": "sidepanel.html"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"]
+        }
+    ],
+    "action": {
+        "default_title": "Moroccan Darija Translator"
+    }
 }
