@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moroccan Darija Translator</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">د</div>
+        <div>
+            <h1>Darija Translator</h1>
+            <p>Translate into Moroccan Darija</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="translation-section">
+            <label for="sourceText">Text to translate</label>
+
+            <textarea
+                id="sourceText"
+                placeholder="Select text on a webpage or type here..."
+            ></textarea>
+
+            <button id="translateBtn">
+                Translate to Darija
+            </button>
+        </section>
+
+        <section class="result-section">
+            <div class="result-header">
+                <label>Darija translation</label>
+                <button id="copyBtn" class="copy-btn">Copy</button>
+            </div>
+
+            <div id="result" dir="rtl" aria-live="polite">
+                <span class="placeholder">
+                    Your translation will appear here...
+                </span>
+            </div>
+        </section>
+
+        <p id="status" role="status"></p>
+
+    </main>
+
+    <script src="sidepanel.js"></script>
+</body>
+</html>
