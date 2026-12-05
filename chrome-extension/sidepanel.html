@@ -1,12 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moroccan Darija Translator</title>
     <link rel="stylesheet" href="sidepanel.css">
 </head>
+
 <body>
 
     <header class="header">
@@ -20,6 +22,7 @@
     <main class="container">
 
         <section class="translation-section">
+
             <label for="sourceText">Text to translate</label>
 
             <textarea
@@ -27,15 +30,44 @@
                 placeholder="Select text on a webpage or type here..."
             ></textarea>
 
+            <div class="voice-controls">
+                <label for="speechLanguage">Speech input language</label>
+
+                <select id="speechLanguage">
+                    <option value="en-US">English</option>
+                    <option value="fr-FR">French</option>
+                    <option value="ar-MA">Moroccan Arabic</option>
+                </select>
+
+                <button id="micBtn" class="voice-btn">
+                    	Speak & Translate
+                </button>
+
+                <div class="audio-buttons">
+                    <button id="speakInputBtn" class="secondary-btn">
+                        Read input
+                    </button>
+
+                    <button id="stopBtn" class="secondary-btn">
+                        	Stop
+                    </button>
+                </div>
+            </div>
+
             <button id="translateBtn">
                 Translate to Darija
             </button>
+
         </section>
 
         <section class="result-section">
+
             <div class="result-header">
                 <label>Darija translation</label>
-                <button id="copyBtn" class="copy-btn">Copy</button>
+
+                <button id="copyBtn" class="copy-btn">
+                    Copy
+                </button>
             </div>
 
             <div id="result" dir="rtl" aria-live="polite">
@@ -43,6 +75,11 @@
                     Your translation will appear here...
                 </span>
             </div>
+
+            <button id="speakTranslationBtn" class="voice-btn">
+                Read Darija translation
+            </button>
+
         </section>
 
         <p id="status" role="status"></p>
@@ -50,5 +87,6 @@
     </main>
 
     <script src="sidepanel.js"></script>
+
 </body>
 </html>

@@ -76,6 +76,62 @@ textarea:focus {
     border-color: #16a34a;
 }
 
+.voice-controls {
+    margin-top: 16px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+.voice-btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #166534;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voice-btn:hover {
+    background: #14532d;
+}
+
+.voice-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.audio-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+}
+
+.secondary-btn:hover,
+.copy-btn:hover {
+    background: #f1f5f9;
+}
+
 #translateBtn {
     width: 100%;
     margin-top: 12px;
@@ -115,6 +171,7 @@ textarea:focus {
 #result {
     min-height: 120px;
     padding: 15px;
+    margin-bottom: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     background: white;
@@ -131,4 +188,5 @@ textarea:focus {
     font-size: 13px;
     color: #64748b;
     margin-top: 12px;
+    line-height: 1.5;
 }
