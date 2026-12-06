@@ -38,28 +38,28 @@ The REST endpoint is protected using HTTP Basic Authentication, configured throu
 The project follows a client-server architecture.
 
 ```text
-                                                                                                     +---------------------+
-                                                                                                     |    Google Gemini    |
-                                                                                                     |       LLM API       |
-                                                                                                     +----------^----------+
-                                                                                                                |
-                                                                                                     +----------v----------+
-                                                                                                     |    Java Backend     |
-                                                                                                     |                     |
-                                                                                                     |   Jakarta REST API  |
-                                                                                                     |  TranslatorResource |
-                                                                                                     |    GeminiService    |
-                                                                                                     |     Basic Auth      |
-                                                                                                     +----------^----------+
-                                                                                                                |
-                                                                                                           HTTP / JSON
-                                                                                                                |
-                                                                                       +----------------+----------------+----------------+
-                                                                                       |                |                |                |
-                                                                                  +----v------+   +-----v------+   +-----v------+   +-----v------+
-                                                                                  |  Chrome   |   |   Python   |   |    PHP     |   | React Native|
-                                                                                  | Extension |   |   Client   |   |   Client   |   |   Client    |
-                                                                                  +-----------+   +------------+   +------------+   +------------+  
+                                                       +---------------------+
+                                                       |    Google Gemini    |
+                                                       |       LLM API       |
+                                                       +----------^----------+
+                                                                  |
+                                                       +----------v----------+
+                                                       |    Java Backend     |
+                                                       |                     |
+                                                       |   Jakarta REST API  |
+                                                       |  TranslatorResource |
+                                                       |    GeminiService    |
+                                                       |     Basic Auth      |
+                                                       +----------^----------+
+                                                                  |
+                                                             HTTP / JSON
+                                                                  |
+                                         +----------------+----------------+----------------+
+                                         |                |                |                |
+                                    +----v------+   +-----v------+   +-----v------+   +-----v------+
+                                    |  Chrome   |   |   Python   |   |    PHP     |   | React Native|
+                                    | Extension |   |   Client   |   |   Client   |   |   Client    |
+                                    +-----------+   +------------+   +------------+   +------------+
 ```
 
 All clients communicate independently with the same Java REST API. The backend handles authentication, sends translation requests to Gemini, and returns the translated text.
