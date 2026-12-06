@@ -13,6 +13,7 @@
 
     <header class="header">
         <div class="logo">د</div>
+
         <div>
             <h1>Darija Translator</h1>
             <p>Translate into Moroccan Darija</p>
@@ -31,27 +32,15 @@
             ></textarea>
 
             <div class="voice-controls">
-                <label for="speechLanguage">Speech input language</label>
 
-                <select id="speechLanguage">
-                    <option value="en-US">English</option>
-                    <option value="fr-FR">French</option>
-                    <option value="ar-MA">Moroccan Arabic</option>
-                </select>
-
-                <button id="micBtn" class="voice-btn">
-                    	Speak & Translate
+                <button id="speakInputBtn" class="secondary-btn">
+                    Read input
                 </button>
 
-                <div class="audio-buttons">
-                    <button id="speakInputBtn" class="secondary-btn">
-                        Read input
-                    </button>
+                <button id="stopBtn" class="secondary-btn">
+                    Stop
+                </button>
 
-                    <button id="stopBtn" class="secondary-btn">
-                        	Stop
-                    </button>
-                </div>
             </div>
 
             <button id="translateBtn">
@@ -63,11 +52,13 @@
         <section class="result-section">
 
             <div class="result-header">
+
                 <label>Darija translation</label>
 
                 <button id="copyBtn" class="copy-btn">
                     Copy
                 </button>
+
             </div>
 
             <div id="result" dir="rtl" aria-live="polite">
@@ -75,10 +66,6 @@
                     Your translation will appear here...
                 </span>
             </div>
-
-            <button id="speakTranslationBtn" class="voice-btn">
-                Read Darija translation
-            </button>
 
         </section>
 
