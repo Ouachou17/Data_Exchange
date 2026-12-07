@@ -8,6 +8,10 @@ Moroccan Darija is widely spoken in Morocco but is not always well supported by 
 
 The application uses a Java REST API to communicate with Google's Gemini model and provides several client applications that interact with the same backend.
 
+## Demo Video Link
+
+https://drive.google.com/file/d/1SMcz17MZFkpRH-CMtU_sLbnQlE7ICkx7/view?usp=drive_link
+
 ### Backend Implementation
 
 The backend is developed using Jakarta RESTful Web Services (JAX-RS).
