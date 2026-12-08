@@ -10,7 +10,7 @@ The application uses a Java REST API to communicate with Google's Gemini model a
 
 ## Demo Video Link
 
-https://drive.google.com/file/d/1TxFUV-IhQ5BWfGj_yb1xbgRfvI2XTITX/view?usp=drive_link
+https://drive.google.com/file/d/1HpEXUaS96eK0L1LVNaW_ZsLm5XoLAjEr/view?usp=drive_link
 
 ### Backend Implementation
 
